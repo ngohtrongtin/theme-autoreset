@@ -1,0 +1,23 @@
+#!/sbin/sh
+# TWRP installer for the Theme Auto-Reset Magisk module.
+
+OUTFD=$2
+ZIPFILE=$3
+MODID=theme_autoreset
+MODDIR=/data/adb/modules/$MODID
+
+ui_print() { echo "ui_print $1"; echo "ui_print"; } >&$OUTFD
+
+ui_print "Installing Theme Auto-Reset..."
+
+mkdir -p "$MODDIR" || { ui_print "Cannot create $MODDIR"; exit 1; }
+
+unzip -o "$ZIPFILE" module.prop post-fs-data.sh service.sh uninstall.sh -d "$MODDIR" >/dev/null 2>&1 \
+  || busybox unzip -o "$ZIPFILE" module.prop post-fs-data.sh service.sh uninstall.sh -d "$MODDIR" >/dev/null 2>&1 \
+  || { ui_print "Extract failed"; exit 1; }
+
+chmod 755 "$MODDIR/post-fs-data.sh" "$MODDIR/service.sh" "$MODDIR/uninstall.sh"
+chmod 644 "$MODDIR/module.prop"
+
+ui_print "Done: $MODDIR"
+ui_print "Reboot to apply."

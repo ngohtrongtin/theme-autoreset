@@ -1,0 +1,6 @@
+id=theme_autoreset
+name=Theme Auto-Reset (Bootloop Guard)
+version=v1.0
+versionCode=1
+author=OpenCode
+description=Detects repeated failed boots and resets the MIUI theme to default. Counter: /data/adb/theme_autoreset.count (threshold 3).
